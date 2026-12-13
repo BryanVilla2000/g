@@ -1,0 +1,19 @@
+# base de datos para desarrollo, usa los mismos datos del backend/.env
+services:
+  db:
+    image: postgres:17
+    container_name: netplus_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-netplus}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-cambia_esta_clave}
+      POSTGRES_DB: ${DB_NAME:-netplus_nomina}
+      TZ: America/Guayaquil
+      PGTZ: America/Guayaquil
+    ports:
+      - "5432:5432"
+    volumes:
+      - netplus_pgdata:/var/lib/postgresql/data
+
+volumes:
+  netplus_pgdata:

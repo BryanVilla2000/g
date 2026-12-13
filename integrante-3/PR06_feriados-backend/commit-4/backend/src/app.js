@@ -1,0 +1,23 @@
+const express = require('express');
+const cors = require('cors');
+const config = require('./config/config');
+const { noEncontrado, manejadorErrores } = require('./middleware/errores');
+const authRutas = require('./routes/auth');
+const marcacionesRutas = require('./routes/marcaciones');
+const feriadosRutas = require('./routes/feriados');
+
+const app = express();
+
+app.disable('x-powered-by');
+app.use(cors({ origin: config.FRONTEND_URL }));
+app.use(express.json({ limit: '10kb' }));
+
+// rutas
+app.use('/api/auth', authRutas);
+app.use('/api/marcaciones', marcacionesRutas);
+app.use('/api/feriados', feriadosRutas);
+
+app.use(noEncontrado);
+app.use(manejadorErrores);
+
+module.exports = app;

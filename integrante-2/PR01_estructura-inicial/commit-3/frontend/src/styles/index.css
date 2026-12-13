@@ -1,0 +1,129 @@
+
+:root {
+  /* Colores de la marca */
+  --color-azul: #233a84;
+  --color-verde: #73b542;
+  --color-amarillo: #fdea18;
+  --degradado-marca: linear-gradient(339deg, var(--color-verde) 0%, 30%, var(--color-azul) 70%);
+  --color-blanco: #ffffff;
+  --color-fondo: #f4f6fb;
+  --color-texto: #1b2440;
+  --color-suave: #5b647f;
+  --color-borde: #d5dae8;
+  --color-error: #c62828;
+  --color-error-fondo: #fdecec;
+
+  --fuente: 'Proxima Nova', 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* bootstrap con los colores de la marca */
+  --bs-primary: #233a84;
+  --bs-primary-rgb: 35, 58, 132;
+  --bs-success: #73b542;
+  --bs-success-rgb: 115, 181, 66;
+  --bs-warning: #fdea18;
+  --bs-warning-rgb: 253, 234, 24;
+  --bs-danger: #c62828;
+  --bs-danger-rgb: 198, 40, 40;
+
+  --bs-body-font-family: var(--fuente);
+  --bs-body-line-height: normal;
+  --bs-body-color: #1b2440;
+  --bs-body-color-rgb: 27, 36, 64;
+  --bs-body-bg: #f4f6fb;
+  --bs-body-bg-rgb: 244, 246, 251;
+  --bs-secondary-color: #5b647f;
+  --bs-border-color: #d5dae8;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* botones */
+.btn-primary {
+  --bs-btn-bg: var(--color-azul);
+  --bs-btn-border-color: var(--color-azul);
+  --bs-btn-hover-bg: #2c4698;
+  --bs-btn-hover-border-color: #2c4698;
+  --bs-btn-active-bg: #1c2f6c;
+  --bs-btn-active-border-color: #1c2f6c;
+  --bs-btn-disabled-bg: var(--color-azul);
+  --bs-btn-disabled-border-color: var(--color-azul);
+  --bs-btn-disabled-opacity: 0.45;
+  --bs-btn-focus-shadow-rgb: 35, 58, 132;
+  --bs-btn-padding-x: 16px;
+  --bs-btn-padding-y: 16px;
+  --bs-btn-font-size: 16px;
+  --bs-btn-font-weight: 600;
+  --bs-btn-line-height: normal;
+  --bs-btn-border-width: 0px;
+  --bs-btn-border-radius: 12px;
+}
+
+/* campos */
+.form-control {
+  padding: 16px;
+  border-width: 1.5px;
+  border-color: var(--color-borde);
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: normal;
+  color: var(--color-texto);
+}
+.form-control::placeholder {
+  color: var(--color-suave);
+  opacity: 1;
+}
+.form-control:focus {
+  border-color: var(--color-azul);
+  box-shadow: 0 0 0 3px rgba(35, 58, 132, 0.15);
+}
+.form-control:disabled {
+  background-color: var(--color-fondo);
+  opacity: 1;
+}
+.form-control.is-invalid,
+.form-control.is-invalid:focus {
+  border-color: var(--color-error);
+  background-color: var(--color-error-fondo);
+  background-image: none; /* quita el ícono de Bootstrap, el diseño no lo lleva */
+  padding-right: 16px;
+}
+.form-control.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.15);
+}
+
+.form-label {
+  margin-bottom: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+/* alertas */
+.alert {
+  --bs-alert-padding-x: 14px;
+  --bs-alert-padding-y: 12px;
+  --bs-alert-margin-bottom: 0;
+  --bs-alert-border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 19px;
+}
+.alert-danger {
+  --bs-alert-color: var(--color-error);
+  --bs-alert-bg: var(--color-error-fondo);
+  --bs-alert-border-color: var(--color-error);
+}
+.alert-nettplus {
+  --bs-alert-color: var(--color-azul);
+  --bs-alert-bg: var(--color-fondo);
+  --bs-alert-border-color: rgba(35, 58, 132, 0.35);
+}

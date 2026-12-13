@@ -1,0 +1,136 @@
+import Encabezado from '../../components/Encabezado/Encabezado'
+import { useImportaciones } from '../../hooks/useImportaciones'
+import useCargaExcel from '../../hooks/useCargaExcel'
+import ZonaArchivo from '../../components/ZonaArchivo/ZonaArchivo'
+import BitacoraImportaciones, { EstadoCarga } from '../ImportarMarcaciones/BitacoraImportaciones'
+
+export default function PermisosHorasExtra() {
+  const { importaciones, recargar } = useImportaciones()
+
+  return (
+    <>
+      <Encabezado
+        titulo="Importar permisos, ausencias y horas extra"
+        subtitulo="Carga los reportes del flujo de aprobación de Z-BioTime"
+      />
+      <section className="app__contenido">
+        <EstadoCarga importaciones={importaciones} tipo="permisos" />
+        <EstadoCarga importaciones={importaciones} tipo="horas_extra" />
+
+        <div className="row g-4">
+          <div className="col-12 col-lg-6">
+            <TarjetaCarga
+              titulo="Permisos y ausencias"
+              ayuda="Solicitudes con su estado: Aprobado, Pendiente o Rechazado"
+              ruta="/permisos/importar"
+              alTerminar={recargar}
+            />
+          </div>
+          <div className="col-12 col-lg-6">
+            <TarjetaCarga
+              titulo="Horas extra"
+              ayuda="Solicitudes con su estado de aprobación"
+              ruta="/horas-extra/importar"
+              alTerminar={recargar}
+            />
+          </div>
+        </div>
+
+        <BitacoraImportaciones importaciones={importaciones} tipos={['permisos', 'horas_extra']} />
+      </section>
+    </>
+  )
+}
+
+function TarjetaCarga({ titulo, ayuda, ruta, alTerminar, deshabilitada }) {
+  const {
+    archivo,
+    enviando,
+    arrastrando,
+    setArrastrando,
+    error,
+    resultado,
+    elegir,
+    alSoltar,
+    importar,
+    maxMb,
+  } = useCargaExcel(ruta, alTerminar, deshabilitada)
+
+  return (
+    <div className="card panel-tarjeta h-100">
+      <div className="card-body p-4">
+        <ZonaArchivo
+          titulo={titulo}
+          ayuda={ayuda}
+          detalle={
+            deshabilitada
+              ? 'Próximamente'
+              : `Arrastra el archivo o haz clic para elegirlo · .xlsx, máximo ${maxMb} MB`
+          }
+          archivo={archivo}
+          arrastrando={arrastrando}
+          setArrastrando={setArrastrando}
+          alSoltar={alSoltar}
+          elegir={elegir}
+          enviando={enviando}
+          deshabilitada={deshabilitada}
+        />
+
+        {error && (
+          <div className="alert alert-danger mt-3 mb-0" role="alert">
+            {error}
+          </div>
+        )}
+
+        <div className="mt-3">
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={deshabilitada || !archivo || enviando}
+            onClick={importar}
+          >
+            {enviando ? (
+              <>
+                <span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />
+                Importando...
+              </>
+            ) : (
+              'Importar'
+            )}
+          </button>
+        </div>
+
+        {resultado && (
+          <div className="mt-4">
+            <div
+              className={`alert ${resultado.errores > 0 ? 'alert-warning' : 'alert-success'}`}
+              role="status"
+            >
+              {resultado.errores > 0
+                ? `La importación de «${resultado.nombreArchivo}» terminó, pero algunas filas tuvieron errores.`
+                : `«${resultado.nombreArchivo}» se importó correctamente.`}
+            </div>
+            <div className="row g-2 text-center">
+              <Dato titulo="Filas leídas" valor={resultado.totalRegistros} />
+              <Dato titulo="Nuevos" valor={resultado.nuevas} />
+              <Dato titulo="Actualizados" valor={resultado.actualizadas} />
+              <Dato titulo="Duplicados" valor={resultado.duplicados} />
+              <Dato titulo="Con error" valor={resultado.errores} />
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function Dato({ titulo, valor }) {
+  return (
+    <div className="col-6 col-sm-4">
+      <div className="border rounded-3 p-2">
+        <div className="fs-4 fw-bold">{valor}</div>
+        <div className="text-secondary small">{titulo}</div>
+      </div>
+    </div>
+  )
+}

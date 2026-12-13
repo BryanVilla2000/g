@@ -1,0 +1,59 @@
+# levanta la base, el backend y el frontend. todo se configura en backend/.env
+name: netplus-nomina
+
+services:
+  db:
+    image: postgres:18
+    container_name: netplus_nomina_db
+    restart: unless-stopped
+    env_file: ./backend/.env
+    environment:
+      TZ: America/Guayaquil
+      PGTZ: America/Guayaquil
+    # postgres pide POSTGRES_*, se arman con los DB_* del .env
+    entrypoint:
+      - sh
+      - -c
+      - >-
+        export POSTGRES_USER="$$DB_USER" POSTGRES_PASSWORD="$$DB_PASSWORD" POSTGRES_DB="$$DB_NAME";
+        exec docker-entrypoint.sh postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$DB_USER\" -d \"$$DB_NAME\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - datos_db:/var/lib/postgresql
+    # 5433 para npm run dev o pgadmin
+    ports:
+      - "127.0.0.1:5433:5432"
+
+  backend:
+    build: ./backend
+    container_name: netplus_nomina_backend
+    restart: unless-stopped
+    env_file: ./backend/.env
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      TZ: America/Guayaquil
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "4000:4000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:4000/api
+    container_name: netplus_nomina_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  datos_db:
